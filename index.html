@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video-Palet | Otomatik Süre Hesaplama</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <h1>8-A ディフェンダー No Youtube</h1>
+        <button class="upload-btn" onclick="openUploadModal()"><i class="fas fa-upload"></i> Video Yükle</button>
+    </header>
+
+    <main class="video-grid" id="videoGridContainer">
+        </main>
+
+    <div id="uploadModal" class="modal">
+        <div class="modal-content upload-content">
+            <span class="close-btn" onclick="closeUploadModal()">&times;</span>
+            <h3>Yeni Video Yükle</h3>
+            <form id="uploadForm">
+                <label for="videoFile">Video Dosyası Seç (.mp4, .webm vb.):</label>
+                <input type="file" id="videoFile" accept="video/*" required>
+
+                <label for="title">Video Başlığı:</label>
+                <input type="text" id="title" required>
+                
+                <label for="coverFile">Kapak Fotoğrafı Seç (İsteğe Bağlı):</label>
+                <input type="file" id="coverFile" accept="image/*">
+                
+                <button type="submit" class="submit-btn">Kartı Oluştur</button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="videoPlayerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeVideoPlayer()">&times;</span>
+            <h3 id="videoTitle"></h3>
+            
+            <div class="video-container">
+                <video id="mainVideo" src="" poster="" controls></video>
+                
+                <div class="custom-controls">
+                    <div class="control-group">
+                        <button id="playPauseBtn" title="Oynat / Durdur"><i class="fas fa-play"></i></button>
+                        <span id="currentTime">00:00</span> / <span id="totalDuration">00:00</span>
+                    </div>
+
+                    <input type="range" id="progressBar" value="0" min="0" max="100" title="İlerleme Çubuğu">
+                    
+                    <div class="control-group right-controls">
+                        <button id="muteBtn" title="Ses Kapat / Aç"><i class="fas fa-volume-up"></i></button>
+                        <input type="range" id="volumeBar" value="100" min="0" max="100" title="Ses Düzeyi">
+                        
+                        <button id="loopBtn" title="Tekrarla"><i class="fas fa-sync-alt"></i></button>
+                        
+                        <div class="speed-control-group">
+                            <button id="speedBtn" title="Oynatma Hızı"></button>
+                            <div id="speedMenu" class="speed-menu">
+                                </div>
+                        </div>
+                        
+                        <button id="fullscreenBtn" title="Tam Ekran"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+/* --- 1. CSS Reset & Global Ayarlar --- */
+:root {
+    --bg-color: #0d0d0d;      /* Derin Siyah Arka Plan */
+    --card-bg-color: #1a1a1a; /* Video Kartları için Hafif Açık Koyu */
+    --text-color: #FFFFFF;    
+    --accent-mor: #a020f0;    /* Parlak Mor (Pürpür) */
+    --accent-yesil: #7cfc00;  /* Çimen Yeşili (Daha Dengeli Neon) */
+}
+
+/* Tüm bileşenlerin kutu modelini düzeltir */
+*, *::before, *::after {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh; 
+}
+
+/* --- 2. Header (Başlık ve Yükle Butonu) --- */
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #000000; 
+    border-bottom: 3px solid var(--accent-mor);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    position: sticky; 
+    top: 0;
+    z-index: 50;
+}
+
+.main-header h1 {
+    color: var(--accent-yesil);
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.upload-btn {
+    background-color: var(--accent-mor);
+    color: var(--text-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px; 
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.upload-btn:hover {
+    background-color: var(--accent-yesil);
+    color: var(--bg-color);
+    transform: scale(1.05);
+}
+
+/* --- 3. Video Izgarası ve Kartları --- */
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 30px 40px;
+}
+
+.video-card {
+    cursor: pointer;
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.video-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(160, 32, 240, 0.5); 
+}
+
+.thumbnail-container {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; 
+}
+
+.thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-duration {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: var(--accent-yesil);
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.video-title {
+    font-size: 18px;
+    color: var(--text-color);
+    margin: 12px 15px 5px 15px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.video-info {
+    font-size: 13px;
+    color: #a0a0a0;
+    margin: 0 15px 12px 15px;
+}
+
+/* --- 4. Modal (Popup) Ortak Stiller --- */
+
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--bg-color);
+    padding: 20px;
+    border: 3px solid var(--accent-mor);
+    width: 90%; 
+    max-width: 1000px; 
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(160, 32, 240, 0.7); 
+}
+
+.close-btn {
+    color: var(--accent-yesil);
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 40px;
+    font-weight: 300;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--accent-mor);
+}
+
+/* --- 5. Video Oynatıcı Stilleri --- */
+
+#videoTitle {
+    color: var(--accent-yesil);
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.video-container {
+    position: relative;
+}
+
+#mainVideo {
+    width: 100%;
+    display: block;
+    border-radius: 8px 8px 0 0;
+    background-color: black;
+}
+
+/* Özelleştirilmiş Kontroller */
+.custom-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 15px;
+    background-color: #282828; 
+    border-radius: 0 0 8px 8px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+}
+
+.custom-controls button {
+    background: none;
+    border: none;
+    color: var(--accent-mor); 
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px 8px;
+    margin: 0 2px;
+    transition: color 0.2s;
+}
+
+.custom-controls button:hover {
+    color: var(--accent-yesil); 
+}
+
+/* Slider Stilleri */
+#progressBar, #volumeBar {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 5px;
+    background: #555;
+    cursor: pointer;
+    flex-grow: 1; 
+    margin: 0 10px;
+}
+
+#progressBar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--accent-yesil); 
+    border-radius: 50%;
+}
+
+#volumeBar {
+    width: 60px;
+}
+#volumeBar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    background: var(--accent-mor);
+    border-radius: 50%;
+}
+
+/* --- 6. Hız Menüsü Stilleri --- */
+
+.speed-control-group {
+    position: relative; 
+    margin-right: 10px;
+}
+
+.speed-menu {
+    display: none;
+    position: absolute;
+    bottom: 35px;
+    right: 0;
+    background-color: #282828;
+    border: 1px solid var(--accent-mor);
+    border-radius: 6px;
+    padding: 5px 0;
+    min-width: 120px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.speed-option {
+    padding: 8px 15px;
+    color: var(--text-color);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.speed-option.selected-speed {
+    color: var(--accent-yesil); 
+    font-weight: bold;
+    background-color: rgba(124, 252, 0, 0.1);
+}
+
+/* --- 7. Yükleme Formu Stilleri --- */
+
+.upload-content {
+    max-width: 500px;
+    padding: 30px;
+    text-align: center;
+}
+
+.upload-content label {
+    display: block;
+    margin-top: 15px;
+    color: var(--accent-yesil);
+    font-weight: bold;
+    text-align: left;
+}
+
+.upload-content input[type="text"],
+.upload-content input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    background-color: #1f1f1f;
+    border: 1px solid var(--accent-mor);
+    color: var(--text-color);
+    border-radius: 4px;
+}
+
+.upload-content .submit-btn {
+    background-color: var(--accent-yesil);
+    color: var(--bg-color);
+    border: none;
+    padding: 12px 25px;
+    margin-top: 25px;
+    border-radius: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+/* Mobil Cihazlar İçin Responsive Ayarlar */
+@media (max-width: 600px) {
+    .main-header { padding: 10px 15px; }
+    .video-grid { padding: 15px; grid-template-columns: 1fr; }
+    .modal-content { width: 95%; margin: 10px; }
+    .custom-controls { flex-wrap: wrap; justify-content: flex-start; padding: 5px; }
+    #progressBar { order: 10; width: 100%; margin-top: 5px; margin-bottom: 5px; }
+    .right-controls { order: 20; width: 100%; justify-content: flex-end; }
+}
